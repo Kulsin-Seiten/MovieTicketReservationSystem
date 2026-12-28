@@ -1,43 +1,55 @@
+import java.util.Objects;
+public class Viewer extends Person {
 
-public class Viewer {
+        private String email;
 
-    private String name;
-    private int age;
-    private String email;
+        public Viewer(String name, int age, String email) {
+            super(name, age);
+            this.email = email;
+        }
 
-    public Viewer(String name, int age, String email) {
-        this.name = name;
-        this.age = age;
-        this.email = email;
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+
+        @Override
+        public void displayInfo() {
+            System.out.println("Viewer: " + getName());
+            System.out.println("Age: " + getAge());
+            System.out.println("Email: " + email);
+        }
+    @Override
+    public String toString() {
+        return "Viewer{" +
+                "name='" + getName() + '\'' +
+                ", age=" + getAge() +
+                ", email='" + email + '\'' +
+                '}';
     }
 
-    public String getName() {
-        return name;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Viewer viewer = (Viewer) obj;
+
+        return getAge() == viewer.getAge() &&
+                Objects.equals(getName(), viewer.getName()) &&
+                Objects.equals(email, viewer.email);
     }
 
-    public void setName(String name) {
-        this.name = name;
+    @Override
+    public int hashCode() {
+        return Objects.hash(getName(), getAge(), email);
     }
-
-    public int getAge() {
-        return age;
     }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void displayInfo() {
-        System.out.println("Viewer: " + name);
-        System.out.println("Age: " + age);
-        System.out.println("Email: " + email);
-    }
-}

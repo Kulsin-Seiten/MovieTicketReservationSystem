@@ -1,3 +1,4 @@
+import java.util.Objects;
 public class Film {
 
     private String title;
@@ -49,5 +50,35 @@ public class Film {
         System.out.println("Genre: " + genre);
         System.out.println("Duration: " + duration + " minutes");
         System.out.println("Rating: " + rating);
+    }
+    @Override
+    public String toString() {
+        return "Film{" +
+                "title='" + title + '\'' +
+                ", genre='" + genre + '\'' +
+                ", duration=" + duration +
+                ", rating=" + rating +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Film film = (Film) obj;
+
+        return duration == film.duration &&
+                Objects.equals(title, film.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, duration);
     }
 }
